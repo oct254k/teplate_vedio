@@ -1,0 +1,237 @@
+{
+  "intro": {
+    "name": "인트로",
+    "rendererType": "IntroRenderer",
+    "category": "기본",
+    "slotSchema": [
+      {
+        "field": "brandName",
+        "type": "string",
+        "label": "브랜드명",
+        "default": "브랜드명"
+      },
+      {
+        "field": "productName",
+        "type": "string",
+        "label": "제품명",
+        "default": "제품명"
+      },
+      {
+        "field": "subTitle",
+        "type": "string",
+        "label": "서브타이틀",
+        "default": ""
+      },
+      {
+        "field": "colorTheme",
+        "type": "color",
+        "label": "테마 색상",
+        "default": "#0099ff"
+      },
+      {
+        "field": "duration",
+        "type": "number",
+        "label": "재생 시간 (ms)",
+        "default": 6000
+      },
+      {
+        "field": "logo",
+        "type": "image",
+        "label": "로고 이미지",
+        "default": ""
+      },
+      {
+        "field": "videos",
+        "type": "video[]",
+        "label": "그리드 영상 4개",
+        "default": []
+      },
+      {
+        "field": "decoStyle",
+        "type": "string",
+        "label": "데코 스타일 (wave/cursive/none)",
+        "default": "wave"
+      },
+      {
+        "field": "decoTop",
+        "type": "number",
+        "label": "데코 top (px)",
+        "default": 40
+      },
+      {
+        "field": "decoLeft",
+        "type": "number",
+        "label": "데코 left (px)",
+        "default": 40
+      },
+      {
+        "field": "decoWidth",
+        "type": "number",
+        "label": "데코 width (px)",
+        "default": 560
+      },
+      {
+        "field": "decoHeight",
+        "type": "number",
+        "label": "데코 height (px)",
+        "default": 380
+      },
+      {
+        "field": "decoStrokeWidth",
+        "type": "number",
+        "label": "데코 선 두께",
+        "default": 3
+      },
+      {
+        "field": "circleSize",
+        "type": "number",
+        "label": "원형 크기 (px)",
+        "default": 320
+      },
+      {
+        "field": "circleGap",
+        "type": "number",
+        "label": "원형 간격 (px)",
+        "default": 28
+      },
+      {
+        "field": "brandFontSize",
+        "type": "number",
+        "label": "브랜드명 폰트 (px)",
+        "default": 32
+      },
+      {
+        "field": "productFontSize",
+        "type": "number",
+        "label": "제품명 폰트 (px)",
+        "default": 64
+      }
+    ]
+  },
+  "hero": {
+    "name": "히어로",
+    "rendererType": "HeroRenderer",
+    "category": "기본",
+    "slotSchema": [
+      {
+        "field": "headline",
+        "type": "string",
+        "label": "헤드라인",
+        "default": "헤드라인"
+      },
+      {
+        "field": "subText",
+        "type": "string",
+        "label": "서브텍스트",
+        "default": ""
+      },
+      {
+        "field": "flowText",
+        "type": "string",
+        "label": "플로우 텍스트 (공백 구분)",
+        "default": ""
+      },
+      {
+        "field": "video",
+        "type": "video",
+        "label": "원형 영상",
+        "default": ""
+      },
+      {
+        "field": "colorTheme",
+        "type": "color",
+        "label": "테마 색상",
+        "default": "#0055cc"
+      }
+    ]
+  },
+  "mockup": {
+    "name": "목업",
+    "rendererType": "MockupRenderer",
+    "category": "기본",
+    "slotSchema": [
+      {
+        "field": "video",
+        "type": "video",
+        "label": "목업 영상",
+        "default": ""
+      },
+      {
+        "field": "mockupType",
+        "type": "string",
+        "label": "목업 타입 (macbook/iphone)",
+        "default": "macbook"
+      },
+      {
+        "field": "badge",
+        "type": "string",
+        "label": "배지 텍스트",
+        "default": "기능 소개"
+      },
+      {
+        "field": "headline",
+        "type": "string",
+        "label": "헤드라인",
+        "default": "혁신적인 사용자 경험을\n지금 만나보세요"
+      },
+      {
+        "field": "textSequence",
+        "type": "textSequence",
+        "label": "텍스트 시퀀스",
+        "default": [
+          {
+            "text": "직관적인 인터페이스로 누구나 쉽게 사용할 수 있습니다.",
+            "show": 0,
+            "hide": 3
+          },
+          {
+            "text": "강력한 기능으로 업무 효율을 극대화하세요.",
+            "show": 4,
+            "hide": 7
+          },
+          {
+            "text": "언제 어디서나 끊김없는 경험을 제공합니다.",
+            "show": 8,
+            "hide": 11
+          },
+          {
+            "text": "지금 바로 시작해보세요.",
+            "show": 12,
+            "hide": 15
+          }
+        ]
+      }
+    ]
+  },
+  "outro": {
+    "name": "아웃트로",
+    "rendererType": "OutroRenderer",
+    "category": "기본",
+    "slotSchema": [
+      {
+        "field": "clientName",
+        "type": "string",
+        "label": "고객사명",
+        "default": "고객사"
+      },
+      {
+        "field": "clientLogo",
+        "type": "image",
+        "label": "고객사 로고",
+        "default": ""
+      },
+      {
+        "field": "partnerName",
+        "type": "string",
+        "label": "파트너사명",
+        "default": "GS ITM"
+      },
+      {
+        "field": "partnerLogo",
+        "type": "image",
+        "label": "파트너사 로고",
+        "default": ""
+      }
+    ]
+  }
+}

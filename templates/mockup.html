@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup Video Renderer</title>
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR',
+                   'Apple SD Gothic Neo', sans-serif;
+    }
+
+    /* ─── Background ────────────────────────────────────────────── */
+    body {
+      background: linear-gradient(135deg, #e8f4fd 0%, #f0f8ff 60%, #e8f4fd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── Main Layout ───────────────────────────────────────────── */
+    .scene {
+      width: 1920px;
+      height: 1080px;
+      padding: 0 80px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ─── Left: Mockup (55%) ────────────────────────────────────── */
+    .left {
+      width: 55%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── MacBook mockup ────────────────────────────────────────── */
+    .mockup-macbook {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 24px 24px 60px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      position: relative;
+      width: 700px;
+    }
+
+    /* 키보드 받침대 */
+    .mockup-macbook::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: -40px;
+      right: -40px;
+      height: 20px;
+      background: #2a2a2a;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* 상단 카메라 닷 */
+    .mockup-macbook::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      background: #3a3a3a;
+      border-radius: 50%;
+    }
+
+    .mockup-macbook .mockup-screen {
+      background: #000;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+
+    /* ── iPhone mockup ─────────────────────────────────────────── */
+    .mockup-iphone {
+      background: #1a1a1a;
+      border-radius: 44px;
+      padding: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      width: 320px;
+      position: relative;
+    }
+
+    /* Dynamic Island */
+    .mockup-iphone::before {
+      content: '';
+      position: absolute;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 26px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .mockup-iphone .mockup-screen {
+      border-radius: 32px;
+      overflow: hidden;
+      aspect-ratio: 9 / 19.5;
+    }
+
+    /* ── Shared video fill ─────────────────────────────────────── */
+    .mockup-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* placeholder when no video */
+    .mockup-screen .video-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Right: Text area (45%) ────────────────────────────────── */
+    .right {
+      flex: 1;
+      padding-left: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+    }
+
+    /* ── Badge ─────────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      background: #2196F3;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* ── Headline ──────────────────────────────────────────────── */
+    .headline {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #1a1a2e;
+      margin-bottom: 36px;
+      word-break: keep-all;
+    }
+
+    /* ── Text sequence ─────────────────────────────────────────── */
+    .text-sequence-wrap {
+      min-height: 80px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .text-sequence {
+      font-size: 22px;
+      font-weight: 400;
+      color: #444;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      word-break: keep-all;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Slot injection ───────────────────────────────────────────── -->
+<script>
+  const S = window.__SLOTS__ || {};
+  const video       = S.video       || '';
+  const mockupType  = S.mockupType  || 'macbook';   // "macbook" | "iphone"
+  const badge       = S.badge       || '기능 소개';
+  const headline    = S.headline    || '혁신적인 사용자 경험을\n지금 만나보세요';
+  const textSequence = S.textSequence || [
+    { text: "직관적인 인터페이스로 누구나 쉽게 사용할 수 있습니다.", show: 0,  hide: 3  },
+    { text: "강력한 기능으로 업무 효율을 극대화하세요.",             show: 4,  hide: 7  },
+    { text: "언제 어디서나 끊김없는 경험을 제공합니다.",             show: 8,  hide: 11 },
+    { text: "지금 바로 시작해보세요.",                               show: 12, hide: 15 }
+  ];
+</script>
+
+<!-- ─── DOM ──────────────────────────────────────────────────────── -->
+<div class="scene">
+
+  <!-- Left: mockup -->
+  <div class="left">
+    <div id="mockup-frame">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <!-- Right: text -->
+  <div class="right">
+    <span id="badge" class="badge"></span>
+    <h1 id="headline" class="headline"></h1>
+    <div class="text-sequence-wrap">
+      <p id="text-sequence" class="text-sequence"></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── Logic ────────────────────────────────────────────────────── -->
+<script>
+  /* ── 1. Build mockup frame ────────────────────────────────────── */
+  (function buildMockup() {
+    const frame = document.getElementById('mockup-frame');
+    const isMac = mockupType === 'macbook';
+
+    const wrapper = document.createElement('div');
+    wrapper.className = isMac ? 'mockup-macbook' : 'mockup-iphone';
+
+    const screen = document.createElement('div');
+    screen.className = 'mockup-screen';
+
+    if (video) {
+      const vid = document.createElement('video');
+      vid.src = video;
+      vid.autoplay = true;
+      vid.muted = true;
+      vid.loop = false;
+      vid.playsInline = true;
+      screen.appendChild(vid);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'video-placeholder';
+      ph.textContent = 'VIDEO';
+      screen.appendChild(ph);
+    }
+
+    wrapper.appendChild(screen);
+    frame.appendChild(wrapper);
+  })();
+
+  /* ── 2. Fill static text ──────────────────────────────────────── */
+  document.getElementById('badge').textContent = badge;
+
+  // Support \n line breaks in headline
+  const headlineEl = document.getElementById('headline');
+  headline.split('\\n').forEach((line, i, arr) => {
+    headlineEl.appendChild(document.createTextNode(line));
+    if (i < arr.length - 1) headlineEl.appendChild(document.createElement('br'));
+  });
+
+  /* ── 3. Text sequence animation ──────────────────────────────── */
+  (function runTextSequence() {
+    const el = document.getElementById('text-sequence');
+
+    textSequence.forEach(({ text, show, hide }) => {
+      // fade in
+      setTimeout(() => {
+        el.textContent = text;
+        el.style.opacity = '1';
+      }, show * 1000);
+
+      // fade out
+      setTimeout(() => {
+        el.style.opacity = '0';
+      }, hide * 1000);
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>힉스필드 캔버스 — AI 영상 파이프라인 빌더</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel (exact versions, no redirect) -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+
+  <!-- image-slot web component -->
+  <script src="/public/image-slot.js"></script>
+
+  <!-- App scripts in load order -->
+  <script type="text/babel" src="/public/icons.jsx"></script>
+  <script type="text/babel" src="/public/shell.jsx"></script>
+  <script type="text/babel" src="/public/panels.jsx"></script>
+  <script type="text/babel" src="/public/canvas.jsx"></script>
+  <script type="text/babel" src="/public/templates.jsx"></script>
+  <script type="text/babel" src="/public/timeline.jsx"></script>
+  <script type="text/babel" src="/public/component-library.jsx"></script>
+  <script type="text/babel" src="/public/template-studio.jsx"></script>
+  <script type="text/babel" src="/public/app.jsx"></script>
+</body>
+</html>

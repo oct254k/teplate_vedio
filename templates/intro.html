@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>Intro Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: stretch;
+      background: #ffffff;
+    }
+
+    /* ── 좌측 패널 (40%) ── */
+    #left-panel {
+      position: relative;
+      width: 768px;
+      height: 1080px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 64px 88px 80px;
+      overflow: hidden;
+    }
+
+    /* ── 브랜드 데코 SVG (좌상단) ── */
+    #deco-svg {
+      position: absolute;
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards 0s;
+    }
+
+    /* ── 로고 ── */
+    #logo-wrap {
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateX(-60px);
+      animation: slideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards 1s;
+    }
+
+    #logo-img {
+      height: 72px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ── 브랜드명 ── */
+    #brand-name {
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+      opacity: 0;
+      transform: translateX(-60px);
+      animation: slideInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.15s;
+    }
+
+    /* ── 제품명 ── */
+    #product-name {
+      font-weight: 800;
+      color: #0d0d0d;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      opacity: 0;
+      transform: scale(0.88);
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 2s;
+    }
+
+    #product-name .highlight {
+      color: var(--color-theme, #0099ff);
+    }
+
+    /* ── 영문 부제목 (선택) ── */
+    #sub-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: #555;
+      line-height: 1.5;
+      margin-top: 16px;
+      letter-spacing: -0.2px;
+      display: none;
+      opacity: 0;
+      transform: translateX(-60px);
+      animation: slideInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.4s;
+    }
+
+    /* ── 우측 패널 (60%) ── */
+    #right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── 2×2 원형 그리드 — 크기는 JS가 CSS 변수로 주입 ── */
+    #video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, var(--circle-size, 320px));
+      grid-template-rows: repeat(2, var(--circle-size, 320px));
+      gap: var(--circle-gap, 28px);
+    }
+
+    .circle-wrap {
+      width: var(--circle-size, 320px);
+      height: var(--circle-size, 320px);
+      border-radius: 50%;
+      overflow: hidden;
+      background: #e8e8e8;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .circle-wrap:nth-child(1) { animation: circleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s; }
+    .circle-wrap:nth-child(2) { animation: circleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.4s; }
+    .circle-wrap:nth-child(3) { animation: circleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s; }
+    .circle-wrap:nth-child(4) { animation: circleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.6s; }
+
+    .circle-video {
+      width: var(--circle-size, 320px);
+      height: var(--circle-size, 320px);
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .circle-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #d0d0d0;
+      color: #888;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes circleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="root">
+
+  <div id="left-panel">
+
+    <div id="deco-svg">
+      <!-- JS가 decoStyle에 맞는 SVG 콘텐츠를 삽입 -->
+    </div>
+
+    <div id="logo-wrap">
+      <img id="logo-img" src="" alt="Logo" />
+    </div>
+
+    <div id="brand-name"></div>
+    <div id="product-name"></div>
+    <div id="sub-title"></div>
+
+  </div>
+
+  <div id="right-panel">
+    <div id="video-grid"></div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var S = window.__SLOTS__ || {};
+
+    var videos        = S.videos        || [];
+    var logo          = S.logo          || '';
+    var brandName     = S.brandName     || '브랜드명';
+    var productName   = S.productName   || '제품명';
+    var subTitle      = S.subTitle      || '';
+    var colorTheme    = S.colorTheme    || '#0099ff';
+    var duration      = S.duration      || 6000;
+
+    // ── 데코 관련 슬롯 ──
+    var decoStyle      = S.decoStyle      || 'wave';   // 'cursive' | 'wave' | 'none'
+    var decoTop        = S.decoTop        != null ? S.decoTop   : 40;   // px
+    var decoLeft       = S.decoLeft       != null ? S.decoLeft  : 40;   // px
+    var decoWidth      = S.decoWidth      != null ? S.decoWidth : 560;  // px
+    var decoHeight     = S.decoHeight     != null ? S.decoHeight: 380;  // px
+    var decoStrokeWidth = S.decoStrokeWidth != null ? S.decoStrokeWidth : null; // null = style default
+
+    // ── 원형 그리드 슬롯 ──
+    var circleSize  = S.circleSize  != null ? S.circleSize  : 320; // px
+    var circleGap   = S.circleGap   != null ? S.circleGap   : 28;  // px
+
+    // ── 폰트 크기 슬롯 ──
+    var brandFontSize   = S.brandFontSize   || 32; // px
+    var productFontSize = S.productFontSize || 64; // px
+
+    // ── CSS 변수 ──
+    var root = document.documentElement;
+    root.style.setProperty('--color-theme', colorTheme);
+    root.style.setProperty('--circle-size', circleSize + 'px');
+    root.style.setProperty('--circle-gap',  circleGap  + 'px');
+
+    // ── 폰트 크기 ──
+    document.getElementById('brand-name').style.fontSize   = brandFontSize   + 'px';
+    document.getElementById('product-name').style.fontSize = productFontSize + 'px';
+
+    // ── 데코 SVG 빌드 ──
+    var decoEl = document.getElementById('deco-svg');
+    decoEl.style.top    = decoTop  + 'px';
+    decoEl.style.left   = decoLeft + 'px';
+    decoEl.style.width  = decoWidth  + 'px';
+    decoEl.style.height = decoHeight + 'px';
+
+    if (decoStyle !== 'none') {
+      var sw1, sw2, paths;
+
+      if (decoStyle === 'cursive') {
+        // 굵은 붓글씨 스타일 커시브 획 (Image #1 참조)
+        sw1 = decoStrokeWidth != null ? decoStrokeWidth : 22;
+        paths = [
+          '<path d="M 30,320 C 20,180 50,70 130,55 C 200,42 230,130 235,215' +
+          ' C 240,285 260,310 295,270 C 340,210 385,90 490,35"' +
+          ' stroke="currentColor" stroke-width="' + sw1 + '"' +
+          ' stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+        ].join('');
+      } else {
+        // wave (기존 두 줄 웨이브)
+        sw1 = decoStrokeWidth != null ? decoStrokeWidth : 16;
+        sw2 = Math.max(4, Math.round(sw1 * 0.56));
+        paths = [
+          '<path d="M20,150 C50,50 100,20 150,80 C200,140 220,30 280,60"' +
+          ' stroke="currentColor" stroke-width="' + sw1 + '"' +
+          ' stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+          '<path d="M10,100 C60,160 120,60 180,120 C230,170 260,90 295,110"' +
+          ' stroke="currentColor" stroke-width="' + sw2 + '" stroke-opacity="0.5"' +
+          ' stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+        ].join('');
+      }
+
+      var vb = decoStyle === 'cursive' ? '0 0 520 360' : '0 0 300 200';
+      decoEl.innerHTML =
+        '<svg viewBox="' + vb + '" fill="none" xmlns="http://www.w3.org/2000/svg"' +
+        ' style="width:100%;height:100%;color:' + colorTheme + '">' +
+        paths + '</svg>';
+    }
+
+    // ── 로고 ──
+    var logoImg = document.getElementById('logo-img');
+    if (logo) {
+      logoImg.src = logo;
+      logoImg.style.display = 'block';
+    } else {
+      logoImg.style.display = 'none';
+      var logoPH = document.createElement('div');
+      logoPH.style.cssText = [
+        'width:120px', 'height:72px', 'border-radius:8px',
+        'background:' + colorTheme,
+        'display:flex', 'align-items:center', 'justify-content:center',
+        'color:#fff', 'font-size:13px', 'font-weight:700', 'letter-spacing:1px'
+      ].join(';');
+      logoPH.textContent = 'LOGO';
+      document.getElementById('logo-wrap').appendChild(logoPH);
+    }
+
+    // ── 브랜드명 ──
+    document.getElementById('brand-name').textContent = brandName;
+
+    // ── 제품명 (첫 글자 컬러 강조) ──
+    var pnEl = document.getElementById('product-name');
+    if (productName.length > 0) {
+      var span = document.createElement('span');
+      span.className = 'highlight';
+      span.textContent = productName.charAt(0);
+      pnEl.appendChild(span);
+      pnEl.appendChild(document.createTextNode(productName.slice(1)));
+    } else {
+      pnEl.textContent = productName;
+    }
+
+    // ── 영문 부제목 ──
+    var stEl = document.getElementById('sub-title');
+    if (subTitle) {
+      stEl.textContent = subTitle;
+      stEl.style.display = 'block';
+    }
+
+    // ── 원형 비디오 그리드 (최대 4개) ──
+    var grid = document.getElementById('video-grid');
+
+    for (var i = 0; i < 4; i++) {
+      var wrap = document.createElement('div');
+      wrap.className = 'circle-wrap';
+
+      var src = videos[i];
+      if (src) {
+        var vid = document.createElement('video');
+        vid.className = 'circle-video';
+        vid.src = src;
+        vid.autoplay = true;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.preload = 'auto';
+        wrap.appendChild(vid);
+      } else {
+        var ph = document.createElement('div');
+        ph.className = 'circle-placeholder';
+        ph.textContent = 'VIDEO ' + (i + 1);
+        ph.style.background = shadeColor(colorTheme, i * 10);
+        wrap.appendChild(ph);
+      }
+
+      grid.appendChild(wrap);
+    }
+
+    function shadeColor(hex, percent) {
+      var num = parseInt(hex.replace('#', ''), 16);
+      var r = Math.min(255, (num >> 16) + percent * 2);
+      var g = Math.min(255, ((num >> 8) & 0xff) + percent * 2);
+      var b = Math.min(255, (num & 0xff) + percent * 2);
+      return 'rgb(' + r + ',' + g + ',' + b + ')';
+    }
+
+    window.addEventListener('load', function () {
+      document.querySelectorAll('video').forEach(function (v) {
+        v.play().catch(function () {});
+      });
+    });
+
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>Hero Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: stretch;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* ── 배경 장식 SVG ── */
+    #deco-bg {
+      position: absolute;
+      right: -60px;
+      top: -80px;
+      width: 900px;
+      height: 1260px;
+      pointer-events: none;
+    }
+
+    /* ── 선 그리기/지우기 애니메이션 ── */
+    .bg-stroke-1 {
+      stroke-dasharray: 3200;
+      stroke-dashoffset: 3200;
+      animation: bgDraw1 7s ease-in-out infinite 0s;
+    }
+    .bg-stroke-2 {
+      stroke-dasharray: 2800;
+      stroke-dashoffset: 2800;
+      animation: bgDraw1 7s ease-in-out infinite 1.4s;
+    }
+
+    @keyframes bgDraw1 {
+      0%   { stroke-dashoffset: 3200; }
+      42%  { stroke-dashoffset: 0; }
+      58%  { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -3200; }
+    }
+
+    /* ── 좌측 패널 (45%) ── */
+    #left-panel {
+      position: relative;
+      width: 864px;
+      height: 1080px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 80px 0 96px;
+      z-index: 2;
+    }
+
+    #headline {
+      font-size: 72px;
+      font-weight: 800;
+      color: #0d0d0d;
+      line-height: 1.18;
+      letter-spacing: -1.5px;
+      white-space: pre-line;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateX(-60px);
+      animation: slideInLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 1s;
+    }
+
+    #sub-text {
+      font-size: 22px;
+      font-weight: 400;
+      color: #555;
+      line-height: 1.65;
+      letter-spacing: -0.2px;
+      white-space: pre-line;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards 1.5s;
+    }
+
+    #flow-text {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--color-theme, #0055cc);
+      line-height: 1.4;
+      letter-spacing: -0.3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .flow-word {
+      opacity: 0;
+      display: inline-block;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    /* ── 우측 패널 (55%) ── */
+    #right-panel {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    /* 회전 링 래퍼 */
+    #ring-wrap {
+      position: relative;
+      width: 560px;
+      height: 560px;
+      opacity: 0;
+      transform: scale(0.6) rotate(-180deg);
+      animation: spinIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+    }
+
+    /* 장식 링 (계속 회전) */
+    #deco-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 6px solid transparent;
+      border-top-color: var(--color-theme, #0055cc);
+      border-right-color: var(--color-theme, #0055cc);
+      opacity: 0.5;
+      animation: spinIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s,
+                 ringRotate 12s linear infinite 1s;
+    }
+
+    /* 보조 링 */
+    #deco-ring2 {
+      position: absolute;
+      inset: -28px;
+      border-radius: 50%;
+      border: 3px dashed var(--color-theme, #0055cc);
+      opacity: 0.2;
+      animation: spinIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s,
+                 ringRotateRev 20s linear infinite 1s;
+    }
+
+    /* 원형 비디오 */
+    #circle-clip {
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #e0e0e0;
+    }
+
+    #circle-video {
+      width: 560px;
+      height: 560px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .circle-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d0d8e8, #b8c8e8);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ── 키프레임 ── */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes spinIn {
+      from { opacity: 0; transform: scale(0.6) rotate(-180deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes ringRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes ringRotateRev {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="root">
+
+  <!-- 배경 장식 SVG -->
+  <svg id="deco-bg" viewBox="0 0 900 1260" fill="none" xmlns="http://www.w3.org/2000/svg"
+       style="color:var(--color-theme,#0055cc)">
+    <!-- 굵은 S-커브: 우측 패널 내부(x=280~900)에 머뭄 -->
+    <path class="bg-stroke-1"
+          d="M880,-60 C580,80 280,340 390,540 C500,740 820,560 770,840 C720,1080 460,1150 490,1320"
+          stroke="currentColor" stroke-width="110"
+          stroke-linecap="round" stroke-linejoin="round"
+          fill="none" opacity="0.32"/>
+    <!-- 보조 커브: 약간 안쪽에서 교차 -->
+    <path class="bg-stroke-2"
+          d="M900,120 C700,20 430,260 530,540 C630,820 880,640 840,940 C800,1160 580,1210 610,1320"
+          stroke="currentColor" stroke-width="50"
+          stroke-linecap="round" stroke-linejoin="round"
+          fill="none" opacity="0.18"/>
+  </svg>
+
+  <!-- 좌측 패널 -->
+  <div id="left-panel">
+    <div id="headline"></div>
+    <div id="sub-text"></div>
+    <div id="flow-text"></div>
+  </div>
+
+  <!-- 우측 패널 -->
+  <div id="right-panel">
+    <div id="ring-wrap">
+      <div id="deco-ring2"></div>
+      <div id="deco-ring"></div>
+      <div id="circle-clip">
+        <!-- JS가 채움 -->
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var S = window.__SLOTS__ || {};
+
+    var headline   = S.headline   || '헤드라인';
+    var subText    = S.subText    || '';
+    var flowText   = S.flowText   || '';
+    var video      = S.video      || '';
+    var colorTheme = S.colorTheme || '#0055cc';
+
+    document.documentElement.style.setProperty('--color-theme', colorTheme);
+
+    // 헤드라인
+    document.getElementById('headline').textContent = headline;
+
+    // 부제목
+    var subEl = document.getElementById('sub-text');
+    if (subText) {
+      subEl.textContent = subText;
+      subEl.style.display = 'block';
+    } else {
+      subEl.style.display = 'none';
+      subEl.style.marginBottom = '0';
+    }
+
+    // 흐름 텍스트 — 스페이스 기준으로 단어 분할 후 순차 reveal
+    var flowEl = document.getElementById('flow-text');
+    if (flowText) {
+      var words = flowText.split(' ');
+      words.forEach(function (word, i) {
+        var span = document.createElement('span');
+        span.className = 'flow-word';
+        // 마지막 단어 아니면 뒤에 공백 추가
+        span.textContent = i < words.length - 1 ? word + ' ' : word;
+        span.style.animationDelay = (2.2 + i * 0.1) + 's';
+        flowEl.appendChild(span);
+      });
+    } else {
+      flowEl.style.display = 'none';
+    }
+
+    // 원형 비디오
+    var clip = document.getElementById('circle-clip');
+    if (video) {
+      var vid = document.createElement('video');
+      vid.id = 'circle-video';
+      vid.src = video;
+      vid.autoplay = true;
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      clip.appendChild(vid);
+    } else {
+      var ph = document.createElement('div');
+      ph.className = 'circle-placeholder';
+      ph.textContent = 'VIDEO';
+      clip.appendChild(ph);
+    }
+
+    // 비디오 재생 보장
+    window.addEventListener('load', function () {
+      document.querySelectorAll('video').forEach(function (v) {
+        v.play().catch(function () {});
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
